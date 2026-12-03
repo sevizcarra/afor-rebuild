@@ -1,147 +1,79 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import Arrow from "./Arrow";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-
-/** Cifra que cuenta desde cero al entrar en pantalla ("10+" → 0+ … 10+). */
-function Stat({ value, label }: { value: string; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const match = value.match(/^(\d+)(.*)$/);
-  const target = match ? parseInt(match[1], 10) : 0;
-  const suffix = match ? match[2] : "";
-  const [n, setN] = useState(target);
-
-  useEffect(() => {
-    if (!inView || !match) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const start = performance.now();
-    const duration = 1100;
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    setN(0);
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView]);
-
-  return (
-    <div ref={ref}>
-      <div className="text-paper/60 text-[13.5px] leading-snug mb-1">{label}</div>
-      <div
-        className="font-display font-bold tabular-nums text-accent tracking-[-0.04em] leading-[0.95]"
-        style={{ fontSize: "clamp(56px, 7vw, 112px)" }}
-      >
-        {match ? `${n}${suffix}` : value}
-      </div>
-    </div>
-  );
-}
 
 export default function About() {
   const t = useTranslations("about");
   const tP = useTranslations("principles");
+  const tHero = useTranslations("hero");
+  const tNav = useTranslations("nav");
   const stats = t.raw("stats") as { value: string; label: string }[];
   const principles = [
-    { n: "01", title: tP("p1Title"), body: tP("p1Body") },
-    { n: "02", title: tP("p2Title"), body: tP("p2Body") },
-    { n: "03", title: tP("p3Title"), body: tP("p3Body") },
-    { n: "04", title: tP("p4Title"), body: tP("p4Body") },
+    { title: tP("p1Title"), body: tP("p1Body") },
+    { title: tP("p2Title"), body: tP("p2Body") },
+    { title: tP("p3Title"), body: tP("p3Body") },
+    { title: tP("p4Title"), body: tP("p4Body") },
   ];
 
   return (
-    <section id="nosotros" className="relative">
-      {/* Franja oscura: declaración + cifras en naranjo */}
-      <div data-nav-dark className="bg-ink text-paper pt-20 md:pt-28 pb-20 md:pb-28">
-        <div className="px-6 md:px-10 grid grid-cols-12 gap-y-14 lg:gap-x-10">
-          <div className="col-span-12 lg:col-span-7">
-            <div className="mono-cap text-paper/60 flex items-center gap-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              {t("eyebrow")}
+    <section id="nosotros" className="bg-white text-ink py-16 md:py-24">
+      <div className="wrap">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <div className="kicker mb-3">{t("eyebrow")}</div>
+            <h2 className="h-section">{`${t("titleStart")}${t("titleHighlight")}${t("titleEnd")}`}</h2>
+            <p className="mt-6 text-ink/80 text-[17px] leading-[1.7]">{t("p1")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#servicios" className="btn-solid">{tNav("services")} <Arrow /></a>
+              <a href="#proyectos" className="btn-line">{tHero("cta1")} <Arrow /></a>
             </div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease }}
-              className="font-display font-bold text-paper leading-[1.02] tracking-[-0.03em] max-w-3xl"
-              style={{ fontSize: "clamp(38px, 5vw, 76px)" }}
-            >
-              {`${t("titleStart")}${t("titleHighlight")}${t("titleEnd")}`.replace(/\.\s*$/, "")}
-              <span className="text-accent">.</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, delay: 0.1, ease }}
-              className="mt-10 text-paper/80 text-[18px] md:text-[21px] leading-[1.6] max-w-2xl"
-            >
-              {t("p1")}
-            </motion.p>
-          </div>
-
-          <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-paper/15 lg:pl-10 flex flex-col justify-between gap-10">
-            {stats.map((s, i) => (
-              <Stat key={i} value={s.value} label={s.label} />
-            ))}
-          </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, delay: 0.1, ease }}
+            className="relative overflow-hidden rounded-md aspect-[16/10] bg-anthracite-soft"
+          >
+            <img src="/images/projects/gt-chile.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          </motion.div>
         </div>
-      </div>
 
-      {/* Bloque blanco: imagen a color + forma de trabajo + principios */}
-      <div className="bg-anthracite text-ink pt-16 md:pt-24 pb-14 md:pb-20">
-        <div className="px-6 md:px-10">
-          <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10 items-end mb-20 md:mb-28">
-            <motion.div
-              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              whileInView={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 1.1, ease }}
-              className="col-span-12 lg:col-span-7 group relative overflow-hidden bg-anthracite-soft aspect-[16/10]"
-            >
-              <img
-                src="/images/projects/facilities-enat.jpg"
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-            </motion.div>
-            <motion.p
+        {/* Cifras */}
+        <div className="mt-16 md:mt-20 grid grid-cols-3 border-y border-ink/10 py-8">
+          {stats.map((s, i) => (
+            <div key={i} className={`px-3 md:px-8 ${i > 0 ? "border-l border-ink/10" : "md:pl-0"}`}>
+              <div className="font-sans font-bold tabular-nums text-accent leading-none tracking-[-0.02em]" style={{ fontSize: "clamp(34px, 4.4vw, 60px)" }}>
+                {s.value}
+              </div>
+              <div className="mt-2 text-ink/70 text-[13px] md:text-[15px] leading-snug">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Principios */}
+        <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {principles.map((p, i) => (
+            <motion.article
+              key={i}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease }}
-              className="col-span-12 lg:col-span-5 text-ink/75 text-[17px] md:text-[19px] leading-[1.65] lg:pb-2"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.06, ease }}
+              className="rounded-md bg-[#F4F4F4] border-t-[3px] border-accent p-6"
             >
-              {t("p2")}
-            </motion.p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-0 gap-y-10">
-            {principles.map((p, i) => (
-              <motion.article
-                key={p.n}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease }}
-                className="border-l border-ink/15 pl-6 pr-6 lg:pr-10"
-              >
-                <div className="font-display font-semibold tabular-nums text-[13px] text-accent mb-5">{p.n}</div>
-                <h3 className="font-display font-semibold text-ink text-[19px] md:text-[21px] leading-tight tracking-[-0.015em] mb-3">
-                  {p.title}
-                </h3>
-                <p className="text-ink/60 text-[14px] leading-[1.7]">{p.body}</p>
-              </motion.article>
-            ))}
-          </div>
+              <h3 className="font-sans font-bold text-ink text-[17px] leading-tight mb-3">{p.title}</h3>
+              <p className="text-ink/70 text-[14px] leading-[1.65]">{p.body}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

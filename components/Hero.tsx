@@ -1,72 +1,117 @@
 "use client";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import clsx from "clsx";
+import Arrow from "./Arrow";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+type Area = { title: string; tagline: string };
+
+const IMAGES = [
+  { src: "/images/projects/facilities-enat.jpg", position: "50% 50%" },
+  { src: "/images/projects/santa-alejandra.jpg", position: "30% 50%" },
+  { src: "/images/projects/edificio-cho.jpg", position: "50% 50%" },
+  { src: "/images/projects/cubierta-dti.jpg", position: "50% 70%" },
+];
 
 export default function Hero() {
   const t = useTranslations("hero");
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const tS = useTranslations("services");
+  const areas = tS.raw("areas") as Area[];
+  const slides = [
+    { title: t("eyebrow"), text: t("summary"), cta: t("cta1"), href: "#proyectos" },
+    ...areas.slice(0, 3).map((a) => ({ title: a.title, text: a.tagline, cta: t("cta2"), href: "#servicios" })),
+  ];
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = slides.length;
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setI((v) => (v + 1) % n), 6500);
+    return () => window.clearInterval(id);
+  }, [paused, n]);
 
   return (
     <section
       id="top"
-      ref={ref}
-      data-nav-dark
-      className="relative bg-ink text-paper min-h-[100svh] flex flex-col justify-end overflow-hidden"
+      className="relative bg-[#4d5154] pt-16 md:pt-[104px] border-b-[3px] border-accent"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription="carousel"
     >
-      {/* Video a pantalla completa, a color, con velo oscuro para leer el texto */}
-      <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        <motion.div className="absolute inset-0" style={{ y: videoY, scale: videoScale }}>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/images/hero/hero-poster.jpg"
-            className="absolute inset-0 h-full w-full object-cover"
+      <div className="relative h-[620px] md:h-[min(72vh,640px)] md:min-h-[520px] overflow-hidden">
+        {slides.map((s, k) => {
+          const img = IMAGES[k % IMAGES.length];
+          const on = k === i;
+          return (
+            <div
+              key={k}
+              aria-hidden={!on}
+              className={clsx(
+                "absolute inset-0 grid grid-rows-[1fr_1fr] md:grid-rows-1 md:grid-cols-[45%_55%] transition-opacity duration-700",
+                on ? "opacity-100" : "opacity-0 pointer-events-none"
+              )}
+            >
+              {/* Panel de texto: gris sobre la misma foto, atenuada */}
+              <div className="relative order-2 md:order-1 overflow-hidden bg-[#4d5154]">
+                <img
+                  src={img.src}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover opacity-20 grayscale blur-[2px] scale-110"
+                />
+                <div className="relative h-full flex flex-col justify-center px-6 md:pl-[max(2.5rem,calc((100vw-1200px)/2+2.5rem))] md:pr-12 py-8">
+                  {k === 0 ? (
+                    <h1 className="font-sans font-bold text-white leading-[1.15] tracking-[-0.015em]" style={{ fontSize: "clamp(28px, 3.2vw, 44px)" }}>
+                      {s.title}
+                    </h1>
+                  ) : (
+                    <p className="font-sans font-bold text-white leading-[1.15] tracking-[-0.015em]" style={{ fontSize: "clamp(28px, 3.2vw, 44px)" }}>
+                      {s.title}
+                    </p>
+                  )}
+                  <p className="mt-5 text-white/85 text-[15px] md:text-[16px] leading-[1.7] max-w-md">{s.text}</p>
+                  <div className="mt-7">
+                    <a href={s.href} tabIndex={on ? 0 : -1} className="btn-solid">
+                      {s.cta} <Arrow />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              {/* Foto del proyecto */}
+              <div className="relative order-1 md:order-2 overflow-hidden">
+                <img
+                  src={img.src}
+                  alt=""
+                  loading={k === 0 ? "eager" : "lazy"}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  style={{ objectPosition: img.position }}
+                />
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Controles */}
+        <div className="absolute z-10 bottom-5 left-1/2 -translate-x-1/2 md:left-[45%] flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setI((v) => (v - 1 + n) % n)}
+            aria-label="‹"
+            className="w-9 h-9 rounded-full bg-white text-accent flex items-center justify-center shadow hover:bg-accent hover:text-white transition-colors"
           >
-            <source src="/videos/hero.mp4" type="video/mp4" />
-          </video>
-        </motion.div>
-        <div className="absolute inset-0 bg-ink/25" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-ink via-ink/65 to-transparent" />
-      </div>
-
-      <div className="relative z-10 px-6 md:px-10 pt-40 pb-12 md:pb-16">
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease }}
-          className="font-display font-bold text-paper leading-[0.95] tracking-[-0.035em] max-w-[14ch]"
-          style={{ fontSize: "clamp(48px, 8.4vw, 148px)" }}
-        >
-          {t("eyebrow")}
-          <span className="text-accent">.</span>
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.15, ease }}
-          className="mt-8 md:mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
-        >
-          <p className="text-paper/80 text-[16px] md:text-[18px] leading-[1.65] max-w-xl">{t("summary")}</p>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="#proyectos" className="btn-accent">
-              {t("cta1")} <span aria-hidden>→</span>
-            </a>
-            <a href="#nosotros" className="btn-ghost-light">
-              {t("cta2")}
-            </a>
-          </div>
-        </motion.div>
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6.5 1L1.5 6l5 5" /></svg>
+          </button>
+          <span className="text-white text-[13px] font-medium tabular-nums drop-shadow">{i + 1} / {n}</span>
+          <button
+            type="button"
+            onClick={() => setI((v) => (v + 1) % n)}
+            aria-label="›"
+            className="w-9 h-9 rounded-full bg-white text-accent flex items-center justify-center shadow hover:bg-accent hover:text-white transition-colors"
+          >
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M1.5 1l5 5-5 5" /></svg>
+          </button>
+        </div>
       </div>
     </section>
   );

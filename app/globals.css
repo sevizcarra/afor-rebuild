@@ -140,3 +140,41 @@
   .btn-ghost-light { background: transparent; color: #FAFAF7; border: 1px solid rgba(250,250,247,0.45); }
   .btn-ghost-light:hover { background: #FAFAF7; color: #0A0A0A; border-color: #FAFAF7; }
 }
+
+/* Propuesta corporativa: ancho contenido, cintillos, botones naranjos, tarjetas */
+@layer utilities {
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: 1.5rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+  .kicker {
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E25200;
+  }
+  .h-section {
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-weight: 700;
+    color: #1A1A1A;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  .btn-solid, .btn-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.25rem;
+    border-radius: 4px;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #E25200;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn-solid { background: #E25200; color: #fff; }
+  .btn-solid:hover { background: #B8470A; border-color: #B8470A; }
+  .btn-line { background: #fff; color: #C24600; }
+  .btn-line:hover { background: #E25200; color: #fff; }
+}

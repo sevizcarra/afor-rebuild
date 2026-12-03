@@ -1,179 +1,85 @@
 "use client";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import clsx from "clsx";
+import Arrow from "./Arrow";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 type Sub = { title: string; body: string };
 type Area = { n: string; featured: boolean; title: string; tagline: string; subs: Sub[] };
 
-// Una imagen por área, tomada de proyectos propios
 const AREA_IMAGES = [
-  { src: "/images/projects/las-yacas.jpg", position: "50% 50%", zoom: 1.12 },
-  { src: "/images/projects/edificio-cho.jpg", position: "50% 50%", zoom: 1 },
-  { src: "/images/projects/cubierta-dti.jpg", position: "50% 70%", zoom: 1 },
+  { src: "/images/projects/las-yacas.jpg", zoom: 1.14 },
+  { src: "/images/projects/gom-enat.jpg", zoom: 1 },
+  { src: "/images/projects/sala-control-smh-spence.jpg", zoom: 1 },
 ];
-const ROW = ["lg:row-start-1", "lg:row-start-2", "lg:row-start-3"];
 
 export default function Services() {
   const t = useTranslations("services");
   const areas = t.raw("areas") as Area[];
   const transversal = t.raw("transversal") as string[];
-  const [active, setActive] = useState(0);
 
   return (
-    <section id="servicios" className="relative bg-anthracite text-ink pt-14 md:pt-20">
-      <div className="px-6 md:px-10">
-        <div className="mb-12 md:mb-16">
-          <div className="mono-cap text-ink/60 flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            {t("eyebrow")}
-          </div>
-          <h2
-            className="font-display font-bold text-ink leading-[1.02] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(38px, 5vw, 76px)" }}
-          >
-            {t("heading")}<span className="text-accent">.</span>
-          </h2>
-          <p className="mt-6 text-ink/60 text-[15px] leading-[1.7] max-w-xl">{t("intro")}</p>
+    <section id="servicios" className="bg-white text-ink py-16 md:py-24">
+      <div className="wrap">
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <div className="kicker mb-3">{t("eyebrow")}</div>
+          <h2 className="h-section">{t("heading")}</h2>
+          <p className="mt-4 text-ink/75 text-[17px] leading-[1.7]">{t("intro")}</p>
         </div>
 
-        {/* Selector de área a la izquierda, detalle a la derecha.
-            En móvil el mismo marcado se apila como acordeón. */}
-        <div className="lg:grid lg:grid-cols-12 lg:gap-x-10 lg:grid-rows-[auto_auto_auto_1fr]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {areas.map((area, i) => {
-            const isActive = active === i;
             const img = AREA_IMAGES[i % AREA_IMAGES.length];
             return (
-              <div key={area.n} className="contents">
-                <button
-                  type="button"
-                  id={`area-tab-${i}`}
-                  aria-expanded={isActive}
-                  aria-controls={`area-panel-${i}`}
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className={clsx(
-                    "group w-full text-left flex items-baseline gap-5 py-5 lg:py-6 lg:col-start-1 lg:col-span-5",
-                    ROW[i]
-                  )}
-                >
-                  <span
-                    className={clsx(
-                      "font-display font-semibold tabular-nums text-[14px] transition-colors duration-300",
-                      isActive ? "text-accent" : "text-ink/30"
-                    )}
-                  >
-                    {area.n}
-                  </span>
-                  <span className="flex-1">
-                    <span
-                      className={clsx(
-                        "block font-display font-semibold leading-[1.05] tracking-[-0.02em] transition-colors duration-300",
-                        isActive ? "text-ink" : "text-ink/25 group-hover:text-ink/60"
-                      )}
-                      style={{ fontSize: "clamp(26px, 3.1vw, 46px)" }}
-                    >
-                      {area.title}
-                    </span>
-                    <span
-                      className={clsx(
-                        "grid transition-[grid-template-rows,opacity] duration-500 ease-out",
-                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      )}
-                    >
-                      <span className="overflow-hidden">
-                        <span className="block pt-4 text-ink/55 text-[14px] leading-[1.65] max-w-sm">
-                          {area.tagline}
-                        </span>
-                      </span>
-                    </span>
-                  </span>
-                </button>
-
-                <div
-                  id={`area-panel-${i}`}
-                  role="region"
-                  aria-labelledby={`area-tab-${i}`}
-                  hidden={!isActive}
-                  className={clsx(
-                    "pb-8 lg:pb-0 lg:col-start-6 lg:col-span-7 lg:row-start-1 lg:row-span-4 lg:border-l lg:border-ink/15 lg:pl-10",
-                    isActive && "panel-in"
-                  )}
-                >
-                  <div className="group/img relative overflow-hidden bg-anthracite-soft aspect-[16/9] lg:aspect-[2/1]">
-                    <img
-                      src={img.src}
-                      alt=""
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      style={{ objectPosition: img.position, transform: `scale(${img.zoom})`, transformOrigin: "0% 0%" }}
-                    />
-                  </div>
-
-                  <div className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
-                    {area.subs.map((sub, j) => (
-                      <div key={j}>
-                        <div className="flex items-baseline gap-3 mb-1.5">
-                          <span className="font-sans tabular-nums text-[11.5px] text-ink/35">
-                            {area.n}.{j + 1}
-                          </span>
-                          <h4 className="font-display font-semibold text-ink text-[15px] leading-tight tracking-[-0.01em]">
-                            {sub.title}
-                          </h4>
-                        </div>
-                        <p className="text-ink/55 text-[13px] leading-[1.65] pl-[34px]">{sub.body}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-10">
-                    <a href="#contacto" className="chip">
-                      {t("cta")} <span aria-hidden className="text-accent">→</span>
-                    </a>
-                  </div>
+              <motion.article
+                key={area.n}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease }}
+                className="group flex flex-col rounded-md overflow-hidden bg-[#F4F4F4] border border-ink/[0.06]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-anthracite-soft">
+                  <img
+                    src={img.src}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{ transform: img.zoom !== 1 ? `scale(${img.zoom})` : undefined, transformOrigin: "0% 0%" }}
+                  />
                 </div>
-              </div>
+                <div className="flex-1 flex flex-col p-6">
+                  <div className="kicker !text-ink/55 mb-2">{area.n}</div>
+                  <h3 className="font-sans font-bold text-ink text-[21px] leading-tight tracking-[-0.01em]">{area.title}</h3>
+                  <p className="mt-3 text-ink/70 text-[14.5px] leading-[1.65]">{area.tagline}</p>
+                  <ul className="mt-5 pt-5 border-t border-ink/10 space-y-2.5 flex-1">
+                    {area.subs.map((sub, j) => (
+                      <li key={j} className="flex gap-3 text-[14px] leading-snug text-ink/85" title={sub.body}>
+                        <span aria-hidden className="mt-[7px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                        {sub.title}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="#contacto" className="mt-6 inline-flex items-center justify-between text-[13px] font-semibold uppercase tracking-[0.06em] text-ink hover:text-accent transition-colors">
+                    {t("cta")} <Arrow />
+                  </a>
+                </div>
+              </motion.article>
             );
           })}
         </div>
-      </div>
 
-      {/* Capacidades transversales: franja oscura a todo el ancho */}
-      <div data-nav-dark className="bg-ink text-paper mt-20 md:mt-28 py-16 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease }}
-          className="px-6 md:px-10 grid grid-cols-12 gap-y-12 lg:gap-x-10"
-        >
-          <h3
-            className="col-span-12 lg:col-span-4 font-display font-bold text-paper leading-[1.05] tracking-[-0.03em] max-w-sm"
-            style={{ fontSize: "clamp(30px, 3.2vw, 48px)" }}
-          >
-            {t("transversalLabel")}
-            <span className="text-accent">.</span>
-          </h3>
-          <div className="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-y-8">
-            {transversal.map((item, i) => (
-              <div key={i} className="border-l border-paper/20 pl-6 pr-6">
-                <div
-                  className="font-display font-bold tabular-nums text-accent tracking-[-0.03em] leading-none mb-5"
-                  style={{ fontSize: "clamp(34px, 3.4vw, 52px)" }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <p className="font-display font-semibold text-paper text-[18px] md:text-[20px] leading-[1.25] tracking-[-0.015em]">
-                  {item}
-                </p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+        {/* Capacidades transversales */}
+        <div className="mt-8 rounded-md bg-[#4d5154] text-white p-6 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8 items-center">
+          <div className="font-sans font-bold text-[19px] leading-snug">{t("transversalLabel")}</div>
+          {transversal.map((item, i) => (
+            <div key={i} className="flex gap-3 text-[14.5px] leading-snug text-white/90 lg:border-l lg:border-white/20 lg:pl-8">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 mt-0.5" aria-hidden><path d="M20 6L9 17l-5-5" /></svg>
+              {item}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

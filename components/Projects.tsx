@@ -56,35 +56,26 @@ export default function Projects() {
   }, [active]);
 
   return (
-    <section id="proyectos" className="relative bg-anthracite text-ink pt-10 md:pt-14 pb-10 md:pb-14">
-      <div className="px-6 md:px-10">
-        {/* Header alineado a la izquierda */}
-        <div className="mb-14 md:mb-20">
-          <div className="mono-cap text-ink/60 flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            {t("eyebrow")}
-          </div>
-          <h2
-            className="font-display font-bold text-ink leading-[1.02] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(38px, 5vw, 76px)" }}
-          >
-            {t("heading")}<span className="text-accent">.</span>
-          </h2>
+    <section id="proyectos" className="relative bg-[#F0F0F0] text-ink py-16 md:py-24">
+      <div className="wrap">
+        <div className="mb-10 md:mb-12">
+          <div className="kicker mb-3">{t("eyebrow")}</div>
+          <h2 className="h-section">{t("subtitle")}</h2>
         </div>
 
         {/* Cards: click abre modal con transición layoutId */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {list.map((p, i) => (
             <motion.article
               key={p.id}
               layoutId={`card-${p.id}`}
               onClick={() => setActiveId(p.id)}
-              initial={{ opacity: 0, y: 60, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-120px" }}
-              transition={{ duration: 1, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="relative overflow-hidden group aspect-[4/3] bg-anthracite-soft cursor-pointer"
+              className="relative overflow-hidden rounded-md group aspect-[4/3] bg-anthracite-soft cursor-pointer shadow-sm"
             >
               <motion.img
                 layoutId={`img-${p.id}`}
@@ -94,35 +85,14 @@ export default function Projects() {
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 style={{ objectPosition: p.id === "gom" ? "50% 80%" : "50% 50%" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
-
-              {/* Content overlay */}
-              <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-7">
-                <div className="flex items-start justify-between gap-6">
-                  <h3
-                    className="font-display font-semibold text-paper leading-[1.05] tracking-[-0.015em] max-w-2xl"
-                    style={{ fontSize: "clamp(20px, 1.8vw, 26px)" }}
-                  >
-                    {p.title}
-                  </h3>
-                  <div className="mono-cap text-paper/70 flex-shrink-0">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
+              <div className="absolute inset-x-0 bottom-0 bg-[#3c3f41]/85 backdrop-blur-[2px] px-5 py-4 transition-colors group-hover:bg-accent/95">
+                <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/75 mb-1.5 truncate">
+                  {p.category.split(" · ")[0]} · {p.year}
                 </div>
-
-                <div className="space-y-3">
-                  <p className="text-paper/85 text-[12.5px] leading-[1.5] line-clamp-3">
-                    {p.body}
-                  </p>
-                  <p className="text-paper/60 text-[11px]">
-                    {p.client} · {p.year}
-                  </p>
+                <div className="flex items-end justify-between gap-4">
+                  <h3 className="font-sans font-bold text-white text-[16.5px] leading-snug line-clamp-2">{p.title}</h3>
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white shrink-0 mb-1" aria-hidden><path d="M1 6h16" /><path d="M12 1l5 5-5 5" /></svg>
                 </div>
-              </div>
-
-              {/* Hint de expansión */}
-              <div className="absolute top-4 right-4 w-9 h-9 bg-paper/10 backdrop-blur-sm border border-paper/25 flex items-center justify-center text-paper opacity-0 group-hover:opacity-100 transition-opacity">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" /></svg>
               </div>
             </motion.article>
           ))}
