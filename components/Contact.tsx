@@ -23,8 +23,8 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, ease }}
-            className="font-display font-semibold text-ink leading-[1.02] tracking-[-0.025em]"
-            style={{ fontSize: "clamp(38px, 4.6vw, 68px)" }}
+            className="font-display font-bold text-ink leading-[1.02] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(38px, 5vw, 76px)" }}
           >
             {t("title")}<span className="text-accent">.</span>
           </motion.h2>

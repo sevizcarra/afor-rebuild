@@ -32,8 +32,8 @@ export default function Services() {
             {t("eyebrow")}
           </div>
           <h2
-            className="font-display font-semibold text-ink leading-[1.02] tracking-[-0.025em]"
-            style={{ fontSize: "clamp(38px, 4.6vw, 68px)" }}
+            className="font-display font-bold text-ink leading-[1.02] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(38px, 5vw, 76px)" }}
           >
             {t("heading")}<span className="text-accent">.</span>
           </h2>
@@ -109,7 +109,7 @@ export default function Services() {
                       src={img.src}
                       alt=""
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover grayscale group-hover/img:grayscale-0 transition-[filter] duration-700"
+                      className="absolute inset-0 h-full w-full object-cover"
                       style={{ objectPosition: img.position, transform: `scale(${img.zoom})`, transformOrigin: "0% 0%" }}
                     />
                   </div>

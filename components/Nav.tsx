@@ -22,6 +22,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [overDark, setOverDark] = useState(true);
 
   useEffect(() => {
     const onScroll = () => {
@@ -38,6 +39,14 @@ export default function Nav() {
         if (el && el.getBoundingClientRect().top <= line) current = s.id;
       }
       setActive(current);
+
+      // Sobre el hero y la franja oscura de Nosotros el header va en blanco
+      let dark = false;
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-nav-dark]"))) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 36 && r.bottom > 36) dark = true;
+      }
+      setOverDark(dark);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -61,7 +70,7 @@ export default function Nav() {
     };
   }, [open]);
 
-  const dark = false;
+  const dark = overDark && !open;
 
   return (
     <>
@@ -76,7 +85,7 @@ export default function Nav() {
           open
             ? "bg-white"
             : dark
-            ? "bg-ink/80 backdrop-blur-md"
+            ? scrolled ? "bg-ink/70 backdrop-blur-md" : "bg-transparent"
             : scrolled
             ? "bg-white/80 backdrop-blur-md"
             : "bg-transparent"
@@ -145,7 +154,7 @@ export default function Nav() {
               className={clsx(
                 "chip",
                 dark
-                  ? "!border-paper/30 !text-paper hover:!bg-paper hover:!text-ink"
+                  ? "!border-paper/40 !text-paper hover:!bg-paper hover:!text-ink"
                   : "!bg-white/60 !text-ink hover:!bg-ink hover:!text-paper"
               )}
             >
