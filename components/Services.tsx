@@ -92,15 +92,6 @@ export default function Services() {
                       </span>
                     </span>
                   </span>
-                  <span
-                    aria-hidden
-                    className={clsx(
-                      "text-[18px] transition-all duration-300",
-                      isActive ? "text-accent translate-x-0 opacity-100" : "text-ink/30 -translate-x-2 opacity-0 group-hover:opacity-100"
-                    )}
-                  >
-                    →
-                  </span>
                 </button>
 
                 <div
@@ -162,10 +153,7 @@ export default function Services() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-y-5">
             {transversal.map((item, i) => (
               <div key={i} className="border-l border-ink/15 pl-6 pr-6 py-1">
-                <div className="font-display font-semibold tabular-nums text-[13px] text-accent mb-2">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <p className="font-display font-semibold text-ink text-[16px] leading-snug tracking-[-0.01em] max-w-xs">
+                <p className="text-ink/70 text-[14px] leading-[1.6] max-w-xs">
                   {item}
                 </p>
               </div>

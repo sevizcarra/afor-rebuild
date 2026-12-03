@@ -66,10 +66,10 @@ export default function Hero() {
             </p>
             <p className="mt-5 text-ink/60 text-[15px] leading-[1.7] max-w-md">{t("summary")}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#proyectos" className="chip !bg-ink !text-paper !border-ink hover:!bg-accent hover:!border-accent">
-                {t("cta1")} <span aria-hidden>→</span>
+              <a href="#proyectos" className="chip">
+                {t("cta1")} <span aria-hidden className="text-accent">→</span>
               </a>
-              <a href="#nosotros" className="chip">
+              <a href="#nosotros" className="text-[13.5px] font-medium text-ink/55 hover:text-ink transition-colors px-2 py-2">
                 {t("cta2")}
               </a>
             </div>

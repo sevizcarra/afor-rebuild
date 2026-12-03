@@ -21,7 +21,6 @@ export default function Nav() {
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [onDark, setOnDark] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -39,10 +38,6 @@ export default function Nav() {
         if (el && el.getBoundingClientRect().top <= line) current = s.id;
       }
       setActive(current);
-
-      // El cierre (contacto + footer) es oscuro: el header invierte sus colores encima
-      const dark = document.getElementById("contacto");
-      setOnDark(!!dark && dark.getBoundingClientRect().top <= 32);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -66,7 +61,7 @@ export default function Nav() {
     };
   }, [open]);
 
-  const dark = onDark && !open;
+  const dark = false;
 
   return (
     <>
