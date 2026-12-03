@@ -24,7 +24,7 @@ export default function Services() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="servicios" className="relative bg-anthracite text-ink pt-14 md:pt-20 pb-20 md:pb-28">
+    <section id="servicios" className="relative bg-anthracite text-ink pt-14 md:pt-20">
       <div className="px-6 md:px-10">
         <div className="mb-12 md:mb-16">
           <div className="mono-cap text-ink/60 flex items-center gap-2 mb-6">
@@ -140,20 +140,34 @@ export default function Services() {
             );
           })}
         </div>
+      </div>
 
-        {/* Capacidades transversales: tres columnas con divisor vertical */}
+      {/* Capacidades transversales: franja oscura a todo el ancho */}
+      <div data-nav-dark className="bg-ink text-paper mt-20 md:mt-28 py-16 md:py-24">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease }}
-          className="mt-20 md:mt-28"
+          className="px-6 md:px-10 grid grid-cols-12 gap-y-12 lg:gap-x-10"
         >
-          <div className="mono-cap text-ink/40 mb-6">{t("transversalLabel")}</div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-y-5">
+          <h3
+            className="col-span-12 lg:col-span-4 font-display font-bold text-paper leading-[1.05] tracking-[-0.03em] max-w-sm"
+            style={{ fontSize: "clamp(30px, 3.2vw, 48px)" }}
+          >
+            {t("transversalLabel")}
+            <span className="text-accent">.</span>
+          </h3>
+          <div className="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-y-8">
             {transversal.map((item, i) => (
-              <div key={i} className="border-l border-ink/15 pl-6 pr-6 py-1">
-                <p className="text-ink/70 text-[14px] leading-[1.6] max-w-xs">
+              <div key={i} className="border-l border-paper/20 pl-6 pr-6">
+                <div
+                  className="font-display font-bold tabular-nums text-accent tracking-[-0.03em] leading-none mb-5"
+                  style={{ fontSize: "clamp(34px, 3.4vw, 52px)" }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <p className="font-display font-semibold text-paper text-[18px] md:text-[20px] leading-[1.25] tracking-[-0.015em]">
                   {item}
                 </p>
               </div>

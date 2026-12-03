@@ -11,7 +11,7 @@ export default function Contact() {
   const t = useTranslations("contact");
 
   return (
-    <section id="contacto" className="relative bg-anthracite text-ink pt-14 md:pt-20 pb-24 md:pb-32">
+    <section id="contacto" className="relative bg-anthracite text-ink pt-20 md:pt-28 pb-24 md:pb-32">
       <div className="px-6 md:px-10">
         <div className="mb-12 md:mb-16">
           <div className="mono-cap text-ink/60 flex items-center gap-2 mb-6">
