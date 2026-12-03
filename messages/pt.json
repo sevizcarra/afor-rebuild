@@ -12,7 +12,9 @@
     "services": "Serviços",
     "contact": "Contato",
     "cta": "Contato",
-    "team": "Acesso equipe"
+    "team": "Acesso equipe",
+    "menu": "Abrir menu",
+    "close": "Fechar menu"
   },
   "hero": {
     "eyebrow": "Facilities para mineração e indústria",
@@ -409,7 +411,8 @@
     "links": {
       "dossier": "Dossier 2025",
       "team": "Acesso equipe"
-    }
+    },
+    "top": "Voltar ao topo"
   },
   "languages": {
     "es": "ES",

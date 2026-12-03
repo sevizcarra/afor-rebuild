@@ -11,7 +11,9 @@
     "projects": "Projects",
     "services": "Services",
     "contact": "Contact",
-    "cta": "Let's talk →"
+    "cta": "Let's talk →",
+    "menu": "Open menu",
+    "close": "Close menu"
   },
   "hero": {
     "eyebrow": "Facilities for mining and industry",
@@ -409,7 +411,8 @@
     "links": {
       "dossier": "Dossier 2025",
       "team": "Team access"
-    }
+    },
+    "top": "Back to top"
   },
   "languages": {
     "es": "ES",

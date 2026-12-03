@@ -11,7 +11,9 @@
     "projects": "Proyectos",
     "services": "Servicios",
     "contact": "Contacto",
-    "cta": "Hablemos →"
+    "cta": "Hablemos →",
+    "menu": "Abrir menú",
+    "close": "Cerrar menú"
   },
   "hero": {
     "eyebrow": "Facilities para minería e industria",
@@ -409,7 +411,8 @@
     "links": {
       "dossier": "Dossier 2025",
       "team": "Acceso equipo"
-    }
+    },
+    "top": "Volver arriba"
   },
   "languages": {
     "es": "ES",
